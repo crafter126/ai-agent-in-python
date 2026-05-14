@@ -7,7 +7,10 @@ def run_python_file(working_directory, file_path, args=None):
         working_dir_abs_path = os.path.abspath(working_directory)
         file_path_abs = os.path.normpath(os.path.join(working_dir_abs_path, file_path))
 
-        if not os.path.commonpath([working_dir_abs_path, file_path_abs]) == working_dir_abs_path:
+        if (
+            not os.path.commonpath([working_dir_abs_path, file_path_abs])
+            == working_dir_abs_path
+        ):
             return f'Error: Cannot execute "{file_path}" as it is outside the permitted working directory'
 
         if not os.path.isfile(file_path_abs):
@@ -25,7 +28,7 @@ def run_python_file(working_directory, file_path, args=None):
             cwd=working_dir_abs_path,
             capture_output=True,
             text=True,
-            timeout=30
+            timeout=30,
         )
         return_code = completed_process.returncode
         std_out = completed_process.stdout
