@@ -28,7 +28,7 @@ def main():
     response = client.models.generate_content(
         model="gemini-2.5-flash",
         contents=messages,
-        config=types.GenerateContentConfig(system_instruction=system_prompt)
+        config=types.GenerateContentConfig(system_instruction=system_prompt),
     )
 
     usage_metadata = response.usage_metadata
